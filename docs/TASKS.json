@@ -204,7 +204,7 @@
       "id": "GRADING-FEEDBACK",
       "title": "Hoàn thiện theo bản chấm thử 26/11 và chấm lại có bằng chứng",
       "phase": "MAINTENANCE",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "README-POLISH"
       ],
@@ -230,7 +230,36 @@
         "Report/docs và minh chứng tại docs/evidence/grading-feedback. Tự chấm ứng viên9.25/10; chưa là điểm chính thức hoặc source main đã cập nhật.",
         "Hosted source7aa6a3b: Backend/Frontend/E2E/PRpolicy passed.188/2312,coverage91.62%,HTTP22/ops;31E2E,Nextcoverage76.27%lines/73.56%statements. Source đã đầy đủ để review; giữ in_progress vì chưa owner review/merge và video thật. SupabasePreview skipped.",
         "27/11: kiểm ba screencast do chủ dự án cung cấp, xuất MP4 công khai đã che thông tin nhạy cảm. Mục 3(f) +0,5, tự chấm 9,75/10. PR #30 chờ review.",
-        "27/11: thêm ba MP4 đủ thời lượng đã che vùng nhạy cảm, kiểm giải mã, so thời lượng với bản gốc, lưu SHA-256 và cập nhật đề xuất cải thiện 1(b), 1(d)."
+        "27/11: thêm ba MP4 đủ thời lượng đã che vùng nhạy cảm, kiểm giải mã, so thời lượng với bản gốc, lưu SHA-256 và cập nhật đề xuất cải thiện 1(b), 1(d).",
+        "PR #30 merged into cda41df; Backend/Frontend/E2E on main succeeded. No pre-merge review was recorded. Round two is tracked separately."
+      ]
+    },
+    {
+      "id": "GRADING-ROUND-TWO",
+      "title": "Hoàn thiện theo phiếu chấm thử lần hai",
+      "phase": "MAINTENANCE",
+      "status": "in_progress",
+      "depends_on": [
+        "GRADING-FEEDBACK"
+      ],
+      "acceptance": [
+        "Khôi phục mô tả từng issue và đi qua PR có issue, CI và review thật.",
+        "Mở rộng Tailwind cho header, form, card, quản trị sản phẩm và kiểm responsive.",
+        "Đối chiếu biên nhận VNPAY Sandbox, ID thư Resend và ghi video demo tổng."
+      ],
+      "required_checks": [
+        "frontend-build",
+        "browser-e2e",
+        "hosted-ci",
+        "verified-provider-evidence",
+        "peer-review",
+        "repository-links",
+        "git-diff-check"
+      ],
+      "evidence": [
+        "Đã sửa 22 issue (21 nội dung gốc, 1 dựng lại), bảo vệ main với bốn check và một approval.",
+        "PR #33 head 5c35fdc: 32 E2E, coverage 76.69% lines/73.94% statements, local build, 15 unit/16 API client pass và hosted CI pass.",
+        "Đã có biên nhận Sandbox và demo tổng 63 giây; chờ review và Resend ID (issue #34)."
       ]
     }
   ]

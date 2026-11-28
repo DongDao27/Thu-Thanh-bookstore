@@ -1,4 +1,13 @@
-# Bàn giao repository
+# Bàn giao
+
+## 29/11/2026 — Phiếu chấm lần hai
+
+- Task hiện tại `GRADING-ROUND-TWO`, baseline `cda41df` trên GitHub main. [Đối chiếu rubric](GRADING-ROUND-TWO.md).
+- Code ở `fix/grading-round-two`, PR #33. Header/tìm kiếm, form, card và màn sản phẩm admin được chuyển sang Tailwind. Production Chromium local đạt 32/32, hosted đạt 32/32 và coverage 76,69% lines / 73,94% statements. Build, 15 unit và 16 API client local đạt.
+- Nhánh `docs/grading-round-two` chứa trích biên nhận Sandbox và demo MP4 tổng. Resend còn thiếu message ID do dashboard cấp, theo issue #34.
+- Bảo vệ main yêu cầu review thật từ thành viên khác và bốn CI checks. Xem `gh pr checks 33 --required` và trang PR của issue #32 để theo dõi.
+- Giữ bản gốc video, backup riêng, socket PostgreSQL test, env và dữ liệu app. Chạy lại E2E với `FRONTEND_COVERAGE=1 node scripts/e2e.mjs` sau khi khởi động cluster test, rồi `npm run coverage:report --prefix frontend`. D119 tiếp tục áp dụng cho vận hành.
+
 
 ## Task hiện tại: GRADING-FEEDBACK — 26/11/2026
 
