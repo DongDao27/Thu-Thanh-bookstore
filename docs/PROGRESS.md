@@ -109,3 +109,7 @@ Phiếu chấm lần hai: 9/10 trên `cda41df`. GitHub xác nhận PR #30 đã m
 Đã sửa 22 issue, GitHub main cần một approval và bốn CI checks. PR #33 được gửi Thiện review. UI đã qua build, 15 unit, 16 API client, 32 production Chromium local và hosted; trên hosted 76,69% lines, 73,94% statements. Lần chạy local đầu dùng selector quản trị cũ nên 30/31, đã cập nhật selector theo accessible name và chạy lại. Xem ảnh 375/1440 và artifact bốn kích cỡ.
 
 Khớp mã đơn từ video gốc với biên nhận trong bản backup PostgreSQL cô lập; chỉ xuất mã giao dịch Sandbox, thời điểm và trạng thái. Resend GET emails trả 401 restricted_api_key, chờ dashboard #34. Demo tổng 63 giây đã kiểm giải mã và xem các đoạn đại diện. Chờ review thật/merge.
+
+### Minh chứng Resend từ dashboard
+
+Tiêu chí kiểm: đối chiếu loại thư, sự kiện và thời điểm hiển thị từ hai ảnh chủ dự án cung cấp. Chỉ ghi dữ liệu cần cho rubric vào repo. Hai ảnh xác nhận `Sent` và `Delivered`; ID đều có dấu ba chấm nên issue #34 tiếp tục mở cho ID đầy đủ.

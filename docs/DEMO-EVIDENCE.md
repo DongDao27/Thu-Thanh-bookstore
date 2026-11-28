@@ -30,7 +30,14 @@ Hai clip email ghi nhận thư đến hộp thư người nhận. Cấu hình Re
 
 ### Đối chiếu thư Resend
 
-Video xác nhận thư đến hộp thư. Bằng chứng message ID và trạng thái `Delivered` từ Resend đang chờ người quản lý dashboard trích xuất. Khóa gửi của ứng dụng trả `401 restricted_api_key` khi đọc lịch sử. Clip đặt lại mật khẩu được ghi bắt đầu khoảng 00:53 ngày 27/11 (UTC+7), theo metadata gốc. Khi có quyền dashboard, mở **Emails**, chọn đúng thư gửi trong khoảng quay và trích message ID, thời điểm, trạng thái bằng ảnh đã che người nhận. ID của link đặt lại mật khẩu và header Message-ID của hộp thư không được dùng thay ID do Resend cấp.
+Hai ảnh từ dashboard Resend do chủ dự án cung cấp hiển thị yêu cầu `POST /emails` và cả hai sự kiện `Sent`, `Delivered`.
+
+| Luồng | Thời điểm hiển thị trên dashboard | ID đang hiển thị |
+|---|---|---|
+| Đặt lại mật khẩu | Nov 27, 12:53 AM | `01a218fd-a43c-702d-bbf8-f7eb…` |
+| Xác nhận đăng ký bản tin | Nov 27, 12:58 AM | `01a21902-6ac6-7d45-b505-3c77…` |
+
+Các giờ trên được chép theo dashboard. Phần ID bị rút gọn. Để hoàn tất đối chiếu, dùng nút sao chép bên cạnh trường **ID** để lấy giá trị đầy đủ của ít nhất một thư. Ảnh gốc chứa địa chỉ email và liên kết đặt lại mật khẩu nên chỉ lưu riêng. [Issue #34](https://github.com/DongDao27/Thu-Thanh-bookstore/issues/34)
 
 ## Tái hiện kiểm thử
 

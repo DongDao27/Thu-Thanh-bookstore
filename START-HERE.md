@@ -1,6 +1,6 @@
 # Bắt đầu làm việc
 
-Đợt 29/11: GRADING-ROUND-TWO dựa trên main `cda41df`. Đọc HANDOFF và bảng đối chiếu. PR #33 có 32 E2E đạt; nhánh tài liệu bổ sung minh chứng VNPAY và demo tổng. Còn review thật và mã thư Resend từ dashboard.
+Đợt 29/11: GRADING-ROUND-TWO dựa trên main `cda41df`. Đọc HANDOFF và bảng đối chiếu. PR #33 có 32 E2E đạt; nhánh tài liệu bổ sung minh chứng VNPAY và demo tổng. Còn review thật và ID đầy đủ của thư Resend; hai ảnh dashboard đã xác nhận Delivered.
 
 Đọc [README](README.md), [trạng thái](docs/STATUS.json), [bàn giao](docs/HANDOFF.md), tiến độ mới nhất và quyết định trước khi thay đổi. Khi sửa nghiệp vụ, đọc thêm PRD, domain rules, API và database.
 

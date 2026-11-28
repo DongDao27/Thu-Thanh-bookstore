@@ -32,7 +32,7 @@
   },
   "blockers": [
     "Representative large-load and continuous24x7 operations are not verified.",
-    "Resend app sending key lacks read access for the required dashboard message ID.",
+    "Resend dashboard screenshots confirm Delivered; full ID still needed because both displayed IDs are truncated.",
     "Separate teammate approval is required for merge."
   ],
   "notes": "29/11: PR #30 already merged as cda41df. Grading round two is tracked under issues #31/#32/#34.",

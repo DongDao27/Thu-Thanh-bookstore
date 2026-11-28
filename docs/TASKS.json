@@ -259,7 +259,7 @@
       "evidence": [
         "Đã sửa 22 issue (21 nội dung gốc, 1 dựng lại), bảo vệ main với bốn check và một approval.",
         "PR #33 head 5c35fdc: 32 E2E, coverage 76.69% lines/73.94% statements, local build, 15 unit/16 API client pass và hosted CI pass.",
-        "Đã có biên nhận Sandbox và demo tổng 63 giây; chờ review và Resend ID (issue #34)."
+        "Đã có biên nhận Sandbox, demo tổng 63 giây và hai ảnh riêng xác nhận Resend Delivered; chờ review và ID Resend đầy đủ (issue #34)."
       ]
     }
   ]
