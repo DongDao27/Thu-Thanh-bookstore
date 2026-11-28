@@ -75,8 +75,9 @@ export default function AdminProducts() {
   return (
     <>
       <h2>Sản phẩm</h2>
-      <div className="admin-toolbar">
+      <div className="mb-5 grid min-w-0 grid-cols-1 gap-3.5 rounded-(--radius-panel) border border-(--line) bg-(--surface) p-4 sm:grid-cols-2 xl:flex xl:flex-wrap xl:items-center">
         <form
+          className="flex min-w-0 gap-2.5 sm:col-span-2 xl:flex-1"
           onSubmit={(event) => {
             event.preventDefault();
             setPage(1);
@@ -84,15 +85,17 @@ export default function AdminProducts() {
           }}
         >
           <input
+            className="min-w-0 flex-1"
             aria-label="Tìm sản phẩm quản lý"
             placeholder="Tìm theo tên sản phẩm…"
             value={q}
             maxLength={100}
             onChange={(event) => setQ(event.target.value)}
           />
-          <button className="button">Tìm</button>
+          <button className="button min-h-12">Tìm</button>
         </form>
         <select
+          className="min-w-0"
           aria-label="Danh mục quản lý sản phẩm"
           value={category}
           onChange={(event) => {
@@ -108,6 +111,7 @@ export default function AdminProducts() {
           ))}
         </select>
         <select
+          className="min-w-0"
           aria-label="Trạng thái sản phẩm"
           value={status}
           onChange={(e) => {
@@ -119,7 +123,10 @@ export default function AdminProducts() {
           <option value="true">Đang bán</option>
           <option value="false">Đã ngừng bán</option>
         </select>
-        <button className="button primary" onClick={() => setEditing("new")}>
+        <button
+          className="button primary min-h-12 sm:col-span-2 sm:justify-self-start"
+          onClick={() => setEditing("new")}
+        >
           + Thêm sản phẩm
         </button>
       </div>
@@ -129,8 +136,13 @@ export default function AdminProducts() {
       ) : !data.length ? (
         <Empty title="Chưa có sản phẩm" />
       ) : (
-        <div className="data-table-wrap">
-          <table>
+        <div
+          className="overflow-x-auto rounded-xl border border-(--line) bg-(--surface) focus-visible:outline-2 focus-visible:outline-(--action)"
+          role="region"
+          aria-label="Bảng sản phẩm"
+          tabIndex={0}
+        >
+          <table className="w-full min-w-[40rem] border-collapse text-sm">
             <thead>
               <tr>
                 <th>Sản phẩm</th>
@@ -152,15 +164,15 @@ export default function AdminProducts() {
                   <td>{product.category.name}</td>
                   <td>{product.is_active ? "Đang bán" : "Đã ẩn"}</td>
                   <td>
-                    <div className="row-actions">
+                    <div className="row-actions flex flex-wrap gap-2">
                       <button
-                        className="text-button"
+                        className="text-button min-h-11 rounded-lg px-2"
                         onClick={() => setEditing(product)}
                       >
                         Chỉnh sửa / ảnh
                       </button>
                       <button
-                        className="text-button danger-text"
+                        className="text-button danger-text min-h-11 rounded-lg px-2"
                         disabled={busyId !== null}
                         onClick={() => changeStatus(product)}
                       >
@@ -450,7 +462,7 @@ function ProductEditor({ categories, initial, onClose, onSaved }) {
       {success && <Notice>{success}</Notice>}
       <form
         id={productFormId}
-        className="form-stack"
+        className="form-stack mt-6 gap-4 sm:gap-5"
         key={initial?.id ?? "new"}
         onSubmit={save}
       >
@@ -467,7 +479,7 @@ function ProductEditor({ categories, initial, onClose, onSaved }) {
             />
             {fieldError("name")}
           </label>
-          <div className="form-grid">
+          <div className="form-grid grid grid-cols-1 gap-3.5 md:grid-cols-2">
             <label>
               SKU
               <input
@@ -564,7 +576,7 @@ function ProductEditor({ categories, initial, onClose, onSaved }) {
         </fieldset>
       </form>
       {initial && (
-        <section className="detail-panel" style={{ marginTop: 24 }}>
+        <section className="detail-panel mt-6">
           <h3>Ảnh sản phẩm</h3>
           {initial.images.map((image) => (
             <div key={image.id} className="summary-row">
