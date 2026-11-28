@@ -770,11 +770,6 @@ del {
 .form-stack fieldset > button {
   margin-top: 26px;
 }
-.auth-switch {
-  text-align: center;
-  margin-top: 24px;
-  font-size: 13px;
-}
 .buy-product {
   display: flex;
   gap: 22px;

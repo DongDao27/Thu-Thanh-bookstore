@@ -310,7 +310,10 @@ function AuthDialog({ initialRegister, onClose, onSuccess }) {
           ? "Cùng Thu Thanh tìm những điều bạn yêu thích."
           : "Đăng nhập để mua sắm và theo dõi đơn hàng."}
       </p>
-      <form className="form-stack" onSubmit={submit}>
+      <form
+        className="mt-6 flex flex-col gap-4 sm:gap-5 [&_label]:flex [&_label]:flex-col [&_label]:gap-[7px] [&_label]:text-[13px]"
+        onSubmit={submit}
+      >
         {register && (
           <label>
             Họ và tên
@@ -374,7 +377,7 @@ function AuthDialog({ initialRegister, onClose, onSuccess }) {
           </Link>
         )}
       </form>
-      <p className="auth-switch">
+      <p className="auth-switch mt-6 text-center text-[13px]">
         {register ? "Đã có tài khoản?" : "Bạn chưa có tài khoản?"}{" "}
         <button
           className="text-button"
