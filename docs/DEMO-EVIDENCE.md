@@ -1,5 +1,17 @@
 # Bằng chứng kiểm thử và demo
 
+## Video demo tổng
+
+[Video MP4, 1 phút 03 giây](evidence/round-two/demo-thu-thanh.mp4). Bản ghi sử dụng dữ liệu kiểm thử và các phép đo của môi trường kiểm thử. Đoạn VNPAY Sandbox lấy từ video provider đã che dữ liệu.
+
+| Mốc | Nội dung |
+|---|---|
+| 00:05 | Tìm sách, giỏ hàng và checkout |
+| 00:20 | Thanh toán thành công với VNPAY Sandbox |
+| 00:31 | Bộ lọc, thêm và chỉnh sửa sản phẩm |
+| 00:44 | Mẫu CPU, RAM, đĩa và lưu lượng mạng từ công cụ giám sát |
+| 00:51 | HTML của banner xuất hiện trước dữ liệu catalog và chiến lược tối ưu tải |
+
 ## Video minh chứng dịch vụ ngoài
 
 Ba bản quay đầy đủ có cùng thời lượng với các tệp gốc. Các bản công khai che thanh địa chỉ, thông tin giao hàng, dữ liệu thẻ và OTP Sandbox, token khôi phục, thông tin đăng nhập và nội dung riêng trong hộp thư. Tệp xuất bỏ track âm thanh vì các bản gốc không có tiếng nghe được.
