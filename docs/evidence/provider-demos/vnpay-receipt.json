@@ -1,0 +1,8 @@
+{
+  "environment": "VNPAY Sandbox",
+  "vnp_TransactionNo": "15750677",
+  "provider_paid_at": "2026-11-26T17:49:26+00:00",
+  "ipn_allocation": "accepted",
+  "attempt_status": "succeeded",
+  "order_payment_status": "paid"
+}

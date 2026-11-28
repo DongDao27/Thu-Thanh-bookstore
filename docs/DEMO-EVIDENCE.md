@@ -12,6 +12,14 @@ Ba bản quay đầy đủ có cùng thời lượng với các tệp gốc. Cá
 
 Hai clip email ghi nhận thư đến hộp thư người nhận. Cấu hình Resend của dự án được ghi trong [tài liệu vận hành](SECURITY-PERFORMANCE.md). Video không quay dashboard Resend hoặc message ID. [Mã SHA-256 của các MP4 công khai](evidence/provider-demos/manifest.json).
 
+### Đối chiếu giao dịch Sandbox
+
+[Bản trích biên nhận VNPAY Sandbox](evidence/provider-demos/vnpay-receipt.json) chứa `vnp_TransactionNo` và thời gian thanh toán **00:49:26 ngày 27/11/2026 (UTC+7)**. Đối chiếu mã đơn ở khoảng **00:45** trong bản quay gốc với bản sao PostgreSQL được phục hồi trên socket cô lập. Bản trích công khai chỉ chứa mã giao dịch Sandbox, thời điểm và trạng thái. Laravel lưu biên nhận IPN `accepted`, lần thanh toán `succeeded` và trạng thái đơn `paid`. Có thể xem màn hình thanh toán thành công ở đoạn tương ứng trong [video đã che dữ liệu](evidence/provider-demos/vnpay-sandbox-full.mp4).
+
+### Đối chiếu thư Resend
+
+Video xác nhận thư đến hộp thư. Bằng chứng message ID và trạng thái `Delivered` từ Resend đang chờ người quản lý dashboard trích xuất. Khóa gửi của ứng dụng trả `401 restricted_api_key` khi đọc lịch sử. Clip đặt lại mật khẩu được ghi bắt đầu khoảng 00:53 ngày 27/11 (UTC+7), theo metadata gốc. Khi có quyền dashboard, mở **Emails**, chọn đúng thư gửi trong khoảng quay và trích message ID, thời điểm, trạng thái bằng ảnh đã che người nhận. ID của link đặt lại mật khẩu và header Message-ID của hộp thư không được dùng thay ID do Resend cấp.
+
 ## Tái hiện kiểm thử
 
 Làm theo phần Kiểm thử trong [README](../README.md). Chỉ dùng database PostgreSQL `thu_thanh_test` và storage E2E riêng. Backend và browser chạy lần lượt. Không chạy seed/migrate/test trên database thật.
@@ -29,4 +37,4 @@ Kết quả và giới hạn của đợt26/11 được ghi trong [đánh giá s
 
 ## Kết quả CI được lưu
 
-Source7aa6a3b đã đạt Backend/Frontend/E2E/PRpolicy. Backend188tests/2312assertions,statementcoverage91,62%,HTTP22 vàops smoke; frontend15unit/16APIclient,build/check; browser31/31 vàcoverage76,27%lines/73,56%statements trên65file. Xem [snapshot hosted](evidence/grading-feedback/hosted-browser-summary.json) và [liên kết CI](evidence/grading-feedback/verification.json). Supabase Preview skipped; chưa merge/deploy production.
+Source7aa6a3b đã đạt Backend/Frontend/E2E/PRpolicy. Backend188tests/2312assertions,statementcoverage91,62%,HTTP22 vàops smoke; frontend15unit/16APIclient,build/check; browser31/31 vàcoverage76,27%lines/73,56%statements trên65file. Xem [snapshot hosted](evidence/grading-feedback/hosted-browser-summary.json) và [liên kết CI](evidence/grading-feedback/verification.json). Supabase Preview skipped. PR #30 đã merge thành `cda41df`, CI trên main đạt Backend/Frontend/E2E; bản kiểm này ghi nhận kết quả CI.
