@@ -2,13 +2,6 @@
   min-width: 0;
   width: 100%;
 }
-.product-card > .product-actions-block {
-  margin-top: auto;
-  border-top: 1px solid var(--line);
-  padding: 16px;
-  margin-inline: -16px;
-  width: calc(100% + 32px);
-}
 .product-actions {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 56px;
@@ -82,38 +75,9 @@
 }
 
 @media (max-width: 760px) {
-  .product-card > .product-actions-block {
-    margin-inline: -10px;
-    width: calc(100% + 20px);
-  }
   .product-actions .product-buy { font-size: 12px; }
 }
 
-@media (min-width: 1280px) {
-}
-
-/* Compact cards share the same image, title and action rows. */
-.product-grid .product-card {
-  padding: 10px;
-  gap: 8px;
-}
-.product-grid .product-card .product-image {
-  height: 180px;
-  padding: 4px;
-}
-.product-grid .product-card h3 {
-  min-height: 63px;
-  font-size: 14px;
-  line-height: 21px;
-}
-.product-grid .product-card .product-bottom {
-  min-height: 50px;
-}
-.product-grid .product-card > .product-actions-block {
-  padding: 10px;
-  margin-inline: -10px;
-  width: calc(100% + 20px);
-}
 .product-grid .product-actions {
   grid-template-columns: minmax(0, 1fr) 44px;
   gap: 8px;
