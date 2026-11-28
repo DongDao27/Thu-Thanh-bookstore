@@ -926,10 +926,7 @@ test("admin creates with image/discount, edits, archives and restores product", 
   await expect(d.getByText(/Đã lưu/)).toBeVisible();
   await d.getByRole("button", { name: "Đóng", exact: true }).click();
   await page.getByLabel("Tìm sản phẩm quản lý").fill(name);
-  await page
-    .locator(".admin-toolbar")
-    .getByRole("button", { name: "Tìm", exact: true })
-    .click();
+  await page.getByRole("button", { name: "Tìm", exact: true }).click();
   const row = page.getByRole("row").filter({ hasText: name });
   await expect(row).toContainText("85.000");
   await row
@@ -1611,6 +1608,48 @@ test("Tailwind catalog grid keeps intended density and no overflow at four width
     expect(bounds.x + bounds.width).toBeLessThanOrEqual(width - 12);
     await page.screenshot({
       path: resolve(root, `output/e2e/tailwind-catalog-${width}.png`),
+    });
+  }
+});
+
+test("Tailwind account form and admin products stay usable at four widths", async ({
+  page,
+}, testInfo) => {
+  await page.goto("/login");
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByLabel("Email hoặc số điện thoại")).toBeVisible();
+  for (const width of [375, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 950 });
+    await expect(dialog).toBeInViewport();
+    const passwordField = dialog.getByLabel("Mật khẩu", { exact: true });
+    await passwordField.focus();
+    await page.keyboard.press("Tab");
+    await expect(
+      dialog.getByRole("button", { name: "Hiện mật khẩu" }),
+    ).toBeFocused();
+    await page.screenshot({ path: testInfo.outputPath(`login-${width}.png`) });
+  }
+
+  await admin(page);
+  await page.goto("/admin/products");
+  const table = page.getByRole("region", { name: "Bảng sản phẩm" });
+  await expect(table.getByRole("row").nth(1)).toBeVisible();
+  for (const width of [375, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 950 });
+    await expect(page.getByLabel("Tìm sản phẩm quản lý")).toBeVisible();
+    await expect(page.getByLabel("Danh mục quản lý sản phẩm")).toBeVisible();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+    await table.focus();
+    await expect(table).toBeFocused();
+    if (width === 375) {
+      expect(
+        await table.evaluate((node) => node.scrollWidth > node.clientWidth),
+      ).toBe(true);
+    }
+    await page.screenshot({
+      path: testInfo.outputPath(`admin-products-${width}.png`),
     });
   }
 });
