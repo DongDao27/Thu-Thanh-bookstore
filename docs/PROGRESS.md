@@ -113,3 +113,5 @@ Khớp mã đơn từ video gốc với biên nhận trong bản backup PostgreS
 ### Minh chứng Resend từ dashboard
 
 Tiêu chí kiểm: đối chiếu loại thư, sự kiện và thời điểm hiển thị từ hai ảnh chủ dự án cung cấp. Chỉ ghi dữ liệu cần cho rubric vào repo. Hai ảnh xác nhận `Sent` và `Delivered`; ID đều có dấu ba chấm nên issue #34 tiếp tục mở cho ID đầy đủ.
+
+Đã nhận ID đầy đủ của thư bản tin từ chủ dự án, xác nhận định dạng và khớp tiền tố trong ảnh Delivered. Bổ sung vào tài liệu PR #35; issue #34 đóng sau merge.

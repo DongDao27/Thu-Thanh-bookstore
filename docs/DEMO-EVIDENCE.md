@@ -32,12 +32,12 @@ Hai clip email ghi nhận thư đến hộp thư người nhận. Cấu hình Re
 
 Hai ảnh từ dashboard Resend do chủ dự án cung cấp hiển thị yêu cầu `POST /emails` và cả hai sự kiện `Sent`, `Delivered`.
 
-| Luồng | Thời điểm hiển thị trên dashboard | ID đang hiển thị |
+| Luồng | Thời điểm hiển thị trên dashboard | Message ID Resend |
 |---|---|---|
 | Đặt lại mật khẩu | Nov 27, 12:53 AM | `01a218fd-a43c-702d-bbf8-f7eb…` |
-| Xác nhận đăng ký bản tin | Nov 27, 12:58 AM | `01a21902-6ac6-7d45-b505-3c77…` |
+| Xác nhận đăng ký bản tin | Nov 27, 12:58 AM | `01a21902-6ac6-7d45-b505-3c77eeff8801` |
 
-Các giờ trên được chép theo dashboard. Phần ID bị rút gọn. Để hoàn tất đối chiếu, dùng nút sao chép bên cạnh trường **ID** để lấy giá trị đầy đủ của ít nhất một thư. Ảnh gốc chứa địa chỉ email và liên kết đặt lại mật khẩu nên chỉ lưu riêng. [Issue #34](https://github.com/DongDao27/Thu-Thanh-bookstore/issues/34)
+Các giờ trên được chép theo dashboard. ID bản tin đầy đủ do chủ dự án sao chép từ dashboard, khớp phần đầu hiển thị trong ảnh. ID thư đặt lại mật khẩu được ghi theo dạng rút gọn của dashboard. Xem [video xác nhận bản tin](evidence/provider-demos/resend-subscribe-full.mp4). Ảnh gốc chứa địa chỉ email và liên kết đặt lại mật khẩu nên chỉ lưu riêng. [Issue #34](https://github.com/DongDao27/Thu-Thanh-bookstore/issues/34)
 
 ## Tái hiện kiểm thử
 
