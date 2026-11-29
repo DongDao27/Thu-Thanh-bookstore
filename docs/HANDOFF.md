@@ -1,13 +1,11 @@
 # Bàn giao
 
-## 29/11/2026 — Phiếu chấm lần hai
+## 29/11/2026 — Bản nộp sau review
 
-- Task hiện tại `GRADING-ROUND-TWO`, baseline `cda41df` trên GitHub main. [Đối chiếu rubric](GRADING-ROUND-TWO.md).
-- Code ở `fix/grading-round-two`, PR #33. Header/tìm kiếm, form, card và màn sản phẩm admin được chuyển sang Tailwind. Production Chromium local đạt 32/32, hosted đạt 32/32 và coverage 76,69% lines / 73,94% statements. Build, 15 unit và 16 API client local đạt.
-- Nhánh `docs/grading-round-two` chứa trích biên nhận Sandbox và demo MP4 tổng. Dashboard Resend xác nhận hai thư Delivered; ID đầy đủ của thư bản tin đã được ghi trong PR #35. Issue #34 sẽ đóng khi PR merge.
-- Bảo vệ main yêu cầu review thật từ thành viên khác và bốn CI checks. Xem `gh pr checks 33 --required` và trang PR của issue #32 để theo dõi.
-- Giữ bản gốc video, backup riêng, socket PostgreSQL test, env và dữ liệu app. Chạy lại E2E với `FRONTEND_COVERAGE=1 node scripts/e2e.mjs` sau khi khởi động cluster test, rồi `npm run coverage:report --prefix frontend`. D119 tiếp tục áp dụng cho vận hành.
-
+- PR #33 và #35 đã được Thiện duyệt, merge lên `main` thành `c6928cd` và `eb317d0`. Issues #31/#32/#34 đã đóng. [Đối chiếu rubric](GRADING-ROUND-TWO.md).
+- Backend, Frontend và E2E trên `eb317d0` đạt: 188 backend tests, 32 Chromium E2E và coverage Next 76,51% lines/73,77% statements. Domain chính trả HTTP 200 cho trang chủ/danh mục/API health; Chromium 375/1440 xác nhận header Tailwind, bộ chọn danh mục và form đăng nhập.
+- Video tổng 63 giây và ba video provider đầy đủ đều giải mã thành công. [Thư viện 18 ảnh](SUBMISSION-SCREENSHOTS.md) nằm trên nhánh `docs/final-submission-evidence` theo #36. Chờ phê duyệt trước merge. Kiểm lại bằng `python3 scripts/check-repository.py` và `git diff --check`.
+- Giữ ảnh và video gốc riêng, backup, socket PostgreSQL test, env, APP_KEY, uploads và dữ liệu app. Deploy backend VPS và bật scheduler vẫn cần quyết định vận hành riêng theo D119.
 
 ## Task hiện tại: GRADING-FEEDBACK — 26/11/2026
 

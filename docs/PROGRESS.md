@@ -115,3 +115,11 @@ Khớp mã đơn từ video gốc với biên nhận trong bản backup PostgreS
 Tiêu chí kiểm: đối chiếu loại thư, sự kiện và thời điểm hiển thị từ hai ảnh chủ dự án cung cấp. Chỉ ghi dữ liệu cần cho rubric vào repo. Hai ảnh xác nhận `Sent` và `Delivered`; ID đều có dấu ba chấm nên issue #34 tiếp tục mở cho ID đầy đủ.
 
 Đã nhận ID đầy đủ của thư bản tin từ chủ dự án, xác nhận định dạng và khớp tiền tố trong ảnh Delivered. Bổ sung vào tài liệu PR #35; issue #34 đóng sau merge.
+
+### Chốt bộ nộp sau review
+
+Tiêu chí kiểm: xác nhận phê duyệt và merge của PR #33/#35, CI trên commit merge, giao diện Tailwind trên domain chính, giải mã video và công khai các ảnh đại diện có nguồn xác định và không chứa dữ liệu riêng. Liên kết thư viện ảnh từ README. Theo dõi việc công bố qua issue #36.
+
+Thiện duyệt #33/#35 và GitHub merge thành c6928cd/eb317d0 lúc 12:57/13:00 (UTC+7); #31/#32/#34 đã đóng. Main eb317d0 xanh Backend, Frontend, E2E (188 backend, 32 browser; 76,51% lines/73,77% statements Next). Kiểm GET trang chủ/danh mục/API health 200 và Chromium trên domain chính ở 375/1440, menu mở/đóng, modal login, đúng Tailwind, không tràn ngang.
+
+Giải mã video tổng 63 giây và ba MP4 provider đầy đủ. Thêm thư viện 18 PNG từ E2E 5c35fdc và video đã che dữ liệu, dẫn từ README. Chờ review/merge bộ ảnh theo #36.
