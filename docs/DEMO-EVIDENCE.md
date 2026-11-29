@@ -1,5 +1,7 @@
 # Bằng chứng kiểm thử và demo
 
+[Xem 18 ảnh minh chứng theo màn hình và luồng demo](SUBMISSION-SCREENSHOTS.md).
+
 ## Video demo tổng
 
 [Video MP4, 1 phút 03 giây](evidence/round-two/demo-thu-thanh.mp4). Bản ghi sử dụng dữ liệu kiểm thử và các phép đo của môi trường kiểm thử. Đoạn VNPAY Sandbox lấy từ video provider đã che dữ liệu.

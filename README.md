@@ -8,7 +8,7 @@ Nền tảng bán sách và đồ dùng học tập, kết hợp cửa hàng tr�
 
 [Truy cập website](https://nhasachthuthanh.id.vn) · [Tài liệu API](docs/API.md) · [Thiết kế database](docs/DATABASE.md) · [Bảo mật và vận hành](docs/SECURITY-PERFORMANCE.md)
 
-[Video demo tổng (1:03)](docs/evidence/round-two/demo-thu-thanh.mp4) · [Minh chứng VNPAY và Resend](docs/DEMO-EVIDENCE.md)
+[Video demo tổng (1:03)](docs/evidence/round-two/demo-thu-thanh.mp4) · [Ảnh minh chứng](docs/SUBMISSION-SCREENSHOTS.md) · [Minh chứng VNPAY và Resend](docs/DEMO-EVIDENCE.md)
 
 ![Giao diện cửa hàng Thu Thanh với dữ liệu demo](docs/screenshots/storefront.jpg)
 
