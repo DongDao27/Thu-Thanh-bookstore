@@ -68,7 +68,7 @@ export function ProductSearch() {
   return (
     <form
       role="search"
-      className="header-search"
+      className="header-search relative col-auto row-auto m-0 w-auto min-w-0 flex-[1_1_240px]"
       onSubmit={showAll}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
@@ -80,6 +80,7 @@ export function ProductSearch() {
       <input
         ref={input}
         id="site-search"
+        className="max-[760px]:min-h-11 max-[760px]:w-full max-[760px]:py-2 max-[760px]:pr-11 max-[760px]:pl-2.5 max-[760px]:text-base"
         role="combobox"
         autoComplete="off"
         aria-autocomplete="list"
@@ -118,11 +119,15 @@ export function ProductSearch() {
           }
         }}
       />
-      <button type="submit" className="search-submit" aria-label="Tìm kiếm">
+      <button
+        type="submit"
+        className="search-submit max-[760px]:right-0 max-[760px]:size-11 max-[760px]:min-h-11 max-[760px]:min-w-11"
+        aria-label="Tìm kiếm"
+      >
         <Icon name="search" size={20} />
       </button>
       {visible && (
-        <div className="search-dropdown">
+        <div className="search-dropdown max-[760px]:fixed max-[760px]:inset-[76px_8px_auto] max-[760px]:max-h-[calc(100dvh-172px)]">
           <p className="search-feedback" role="status">
             {state === "loading"
               ? "Đang tìm sản phẩm…"

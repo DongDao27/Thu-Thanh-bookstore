@@ -10,11 +10,11 @@ import { errorMessage } from "@/lib/format";
 import { storeInfo } from "@/lib/store-info";
 import { ProductSearch } from "./product-search";
 import { ScrollToTop } from "./scroll-to-top";
-export function Brand({ light = false }) {
+export function Brand({ light = false, className = "" }) {
   return (
     <Link
       href="/"
-      className="brand"
+      className={`brand ${className}`}
       aria-label="Nhà sách Thu Thanh — Trang chủ"
     >
       <Image
@@ -39,32 +39,61 @@ export function StoreShell({ children }) {
       <a href="#main" className="skip-link">
         Đến nội dung chính
       </a>
-      <header className={`site-header${adminArea ? " admin-site-header" : ""}`}>
-        <div className="header-inner">
-          <Brand light />
+      <header
+        className={`site-header${adminArea ? " admin-site-header" : " bg-(--brand) p-0"}`}
+      >
+        <div
+          className={
+            adminArea
+              ? "header-inner"
+              : "header-inner flex min-h-[72px] w-[calc(100%-16px)] flex-nowrap items-center gap-1 py-3 min-[761px]:min-h-[76px] min-[761px]:w-[96%] min-[761px]:max-w-none min-[761px]:gap-4 min-[761px]:py-2.5"
+          }
+        >
+          <Brand
+            light
+            className={
+              adminArea
+                ? ""
+                : "w-[72px] max-w-none flex-[0_0_72px] min-[761px]:w-[170px] min-[761px]:basis-[170px] min-[1101px]:w-[210px] min-[1101px]:basis-[210px]"
+            }
+          />
           {!adminArea && <CategoryMenu />}
           {!adminArea && <ProductSearch />}
-          <div className="header-actions">
+          <div
+            className={
+              adminArea
+                ? "header-actions"
+                : "header-actions m-0 shrink-0 gap-0 min-[761px]:gap-3"
+            }
+          >
             {adminArea ? (
-              <Link className="header-action" href="/">
+              <Link
+                className="header-action min-h-11 min-w-11 justify-center"
+                href="/"
+              >
                 Về cửa hàng <Icon name="arrow" size={18} />
               </Link>
             ) : (
               <Link
-                className="header-action cart-link"
+                className="header-action cart-link min-h-11 min-w-11 justify-center"
                 href="/cart"
                 aria-label={`Giỏ hàng, ${count} sản phẩm`}
               >
                 <Icon name="cart" />
-                <span>Giỏ hàng</span>
+                <span className="hidden min-[1101px]:inline">Giỏ hàng</span>
                 {count > 0 && <b className="cart-count">{count}</b>}
               </Link>
             )}
             {user ? (
               <details className="account-menu" ref={accountDetails}>
-                <summary aria-label="Tài khoản">
+                <summary
+                  className="min-h-11 min-w-11 justify-center"
+                  aria-label="Tài khoản"
+                >
                   <Icon name="user" />
-                  <span>{user.name.split(" ").at(-1)}</span>
+                  <span className="hidden min-[1101px]:inline">
+                    {user.name.split(" ").at(-1)}
+                  </span>
                 </summary>
                 <div className="dropdown">
                   <strong>{user.name}</strong>
@@ -85,12 +114,12 @@ export function StoreShell({ children }) {
               </details>
             ) : (
               <button
-                className="header-action"
+                className="header-action min-h-11 min-w-11 justify-center"
                 aria-label="Tài khoản"
                 onClick={requireLogin}
               >
                 <Icon name="user" />
-                <span>Đăng nhập</span>
+                <span className="hidden min-[1101px]:inline">Đăng nhập</span>
               </button>
             )}
           </div>
@@ -188,12 +217,18 @@ function CategoryMenu() {
   const { categories } = useStore();
   const details = useDismissDetails();
   return (
-    <details className="category-menu" ref={details}>
-      <summary aria-label="Tất cả danh mục">
+    <details className="category-menu shrink-0 text-white" ref={details}>
+      <summary
+        className="flex size-11 min-h-11 items-center gap-2 rounded-[10px] bg-white/10 p-2.5 text-sm whitespace-nowrap text-white min-[761px]:h-auto min-[761px]:min-h-12 min-[761px]:w-auto min-[761px]:px-3"
+        aria-label="Tất cả danh mục"
+      >
         <Icon name="menu" />
-        <span>Tất cả danh mục</span>
+        <span className="hidden min-[761px]:inline">Tất cả danh mục</span>
       </summary>
-      <nav className="dropdown" aria-label="Danh sách danh mục">
+      <nav
+        className="dropdown max-[760px]:fixed max-[760px]:inset-[72px_8px_auto] max-[760px]:max-h-[calc(100dvh-168px)] max-[760px]:w-auto max-[760px]:overflow-y-auto"
+        aria-label="Danh sách danh mục"
+      >
         <Link
           href="/products"
           onClick={(event) =>
