@@ -1,9 +1,10 @@
 [Unit]
-Description=Run Thu Thanh Laravel scheduler every minute
+Description=Run Thu Thanh VPS order expiry and monitoring every minute
 
 [Timer]
 OnCalendar=*-*-* *:*:00
 Persistent=true
+AccuracySec=1s
 Unit=thu-thanh-scheduler.service
 
 [Install]
