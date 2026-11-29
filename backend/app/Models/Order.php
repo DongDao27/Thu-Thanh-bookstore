@@ -63,6 +63,11 @@ class Order extends Model
         return $this->hasMany(OrderItem::class);
     }
 
+    public function reconciliationCases(): HasMany
+    {
+        return $this->hasMany(ReconciliationCase::class);
+    }
+
     public function attempts(): HasMany
     {
         return $this->hasMany(PaymentAttempt::class, 'order_id');

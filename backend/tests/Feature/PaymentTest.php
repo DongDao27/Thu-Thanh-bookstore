@@ -231,6 +231,31 @@ class PaymentTest extends TestCase
         $this->assertSame(1, $product->fresh()->stock_reserved);
     }
 
+    public function test_scoped_scheduler_expires_unpaid_order_once_without_querying_pending_payment(): void
+    {
+        Http::fake();
+        [$pending, $pendingProduct, $attempt] = $this->attempt();
+        $pending->update(['expires_at' => now()->subMinute()]);
+
+        $unpaidProduct = Product::factory()->create(['stock_on_hand' => 1]);
+        $unpaid = $this->orderFor([$unpaidProduct]);
+        app(InventoryService::class)->reserve($unpaid);
+        $unpaid->update(['expires_at' => now()->subMinute()]);
+
+        $this->artisan('orders:expire', ['--limit' => 1, '--skip-provider-query' => true])->assertSuccessful();
+        $this->artisan('orders:expire', ['--skip-provider-query' => true])->assertSuccessful();
+
+        Http::assertNothingSent();
+        $this->assertSame('expired', $unpaid->fresh()->lifecycle);
+        $this->assertSame(0, $unpaidProduct->fresh()->stock_reserved);
+        $this->assertSame('open', $pending->fresh()->lifecycle);
+        $this->assertSame('pending', $pending->fresh()->payment_status);
+        $this->assertSame(1, $pendingProduct->fresh()->stock_reserved);
+        $this->assertNull($attempt->fresh()->query_requested_at);
+        $this->assertDatabaseCount('reconciliation_cases', 0);
+        $this->assertDatabaseCount('inventory_movements', 3);
+    }
+
     private function attempt(): array
     {
         $product = Product::factory()->create(['stock_on_hand' => 1]);

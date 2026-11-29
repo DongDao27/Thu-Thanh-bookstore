@@ -10,6 +10,8 @@ class PaymentAttempt extends Model
 {
     use HasUuids;
 
+    public const RESERVATION_BLOCKING_STATUSES = ['created', 'pending', 'unknown', 'succeeded'];
+
     protected $dateFormat = 'Y-m-d H:i:s.u';
 
     protected $fillable = [
