@@ -238,7 +238,7 @@
       "id": "GRADING-ROUND-TWO",
       "title": "Hoàn thiện theo phiếu chấm thử lần hai",
       "phase": "MAINTENANCE",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "GRADING-FEEDBACK"
       ],
@@ -259,7 +259,33 @@
       "evidence": [
         "Đã sửa 22 issue (21 nội dung gốc, 1 dựng lại), bảo vệ main với bốn check và một approval.",
         "PR #33 head 5c35fdc: 32 E2E, coverage 76.69% lines/73.94% statements, local build, 15 unit/16 API client pass và hosted CI pass.",
-        "Đã có biên nhận Sandbox, demo tổng 63 giây và hai ảnh riêng xác nhận Resend Delivered; đã bổ sung ID đầy đủ của thư bản tin vào PR #35 (issue #34); chờ review và merge."
+        "Đã có biên nhận Sandbox, demo tổng 63 giây và hai ảnh riêng xác nhận Resend Delivered; đã bổ sung ID đầy đủ của thư bản tin vào PR #35 (issue #34); chờ review và merge.",
+        "Thiện APPROVED cả #33 và #35 trước merge. Main eb317d0 đạt Backend, Frontend, E2E; 188 backend (2312 assertions), 32 Chromium, coverage Next 76.51% lines/73.77% statements. Domain chính xác nhận Tailwind mới ở 375/1440."
+      ]
+    },
+    {
+      "id": "FINAL-SUBMISSION-EVIDENCE",
+      "title": "Công bố thư viện ảnh và chốt đối chiếu trên main",
+      "phase": "MAINTENANCE",
+      "status": "in_progress",
+      "depends_on": [
+        "GRADING-ROUND-TWO"
+      ],
+      "acceptance": [
+        "README dẫn tới video tổng và thư viện 18 ảnh, ảnh riêng tư không lưu trên GitHub.",
+        "Xác minh merge, CI và domain, đưa tài liệu qua PR có review."
+      ],
+      "required_checks": [
+        "video-decode",
+        "image-validation",
+        "live-smoke",
+        "repository-links",
+        "git-diff-check",
+        "peer-review"
+      ],
+      "evidence": [
+        "Kiểm giải mã video tổng 63 giây và ba clip provider đầy đủ. Có 12 ảnh UI cho 4 độ rộng và 6 ảnh checkout/provider/giám sát/tối ưu tải.",
+        "Issue #36 theo dõi review và merge bộ ảnh."
       ]
     }
   ]

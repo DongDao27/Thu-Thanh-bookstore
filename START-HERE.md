@@ -1,6 +1,6 @@
 # Bắt đầu làm việc
 
-Đợt 29/11: GRADING-ROUND-TWO dựa trên main `cda41df`. Đọc HANDOFF và bảng đối chiếu. PR #33 có 32 E2E đạt; nhánh tài liệu bổ sung minh chứng VNPAY và demo tổng. PR #35 đã có ID Resend đầy đủ cho thư bản tin và bằng chứng Delivered. Hai PR chờ review thật.
+Đợt 29/11: PR #33/#35 đã được Thiện duyệt và merge. CI main và giao diện trên domain chính đã kiểm. Đọc HANDOFF và bộ ảnh/video bản nộp; thư viện ảnh theo issue #36.
 
 Đọc [README](README.md), [trạng thái](docs/STATUS.json), [bàn giao](docs/HANDOFF.md), tiến độ mới nhất và quyết định trước khi thay đổi. Khi sửa nghiệp vụ, đọc thêm PRD, domain rules, API và database.
 
