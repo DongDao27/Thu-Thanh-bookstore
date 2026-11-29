@@ -1,5 +1,17 @@
 # Bằng chứng kiểm thử và demo
 
+## Video demo tổng
+
+[Video MP4, 1 phút 03 giây](evidence/round-two/demo-thu-thanh.mp4). Bản ghi sử dụng dữ liệu kiểm thử và các phép đo của môi trường kiểm thử. Đoạn VNPAY Sandbox lấy từ video provider đã che dữ liệu.
+
+| Mốc | Nội dung |
+|---|---|
+| 00:05 | Tìm sách, giỏ hàng và checkout |
+| 00:20 | Thanh toán thành công với VNPAY Sandbox |
+| 00:31 | Bộ lọc, thêm và chỉnh sửa sản phẩm |
+| 00:44 | Mẫu CPU, RAM, đĩa và lưu lượng mạng từ công cụ giám sát |
+| 00:51 | HTML của banner xuất hiện trước dữ liệu catalog và chiến lược tối ưu tải |
+
 ## Video minh chứng dịch vụ ngoài
 
 Ba bản quay đầy đủ có cùng thời lượng với các tệp gốc. Các bản công khai che thanh địa chỉ, thông tin giao hàng, dữ liệu thẻ và OTP Sandbox, token khôi phục, thông tin đăng nhập và nội dung riêng trong hộp thư. Tệp xuất bỏ track âm thanh vì các bản gốc không có tiếng nghe được.
@@ -11,6 +23,21 @@ Ba bản quay đầy đủ có cùng thời lượng với các tệp gốc. Cá
 | Đăng ký bản tin | [MP4 đầy đủ](evidence/provider-demos/resend-subscribe-full.mp4) | [Clip ngắn](evidence/provider-demos/resend-subscribe.mp4) | Website ghi nhận đăng ký và Gmail nhận thư “Đăng ký nhận bản tin thành công — Nhà sách Thu Thanh”. |
 
 Hai clip email ghi nhận thư đến hộp thư người nhận. Cấu hình Resend của dự án được ghi trong [tài liệu vận hành](SECURITY-PERFORMANCE.md). Video không quay dashboard Resend hoặc message ID. [Mã SHA-256 của các MP4 công khai](evidence/provider-demos/manifest.json).
+
+### Đối chiếu giao dịch Sandbox
+
+[Bản trích biên nhận VNPAY Sandbox](evidence/provider-demos/vnpay-receipt.json) chứa `vnp_TransactionNo` và thời gian thanh toán **00:49:26 ngày 27/11/2026 (UTC+7)**. Đối chiếu mã đơn ở khoảng **00:45** trong bản quay gốc với bản sao PostgreSQL được phục hồi trên socket cô lập. Bản trích công khai chỉ chứa mã giao dịch Sandbox, thời điểm và trạng thái. Laravel lưu biên nhận IPN `accepted`, lần thanh toán `succeeded` và trạng thái đơn `paid`. Có thể xem màn hình thanh toán thành công ở đoạn tương ứng trong [video đã che dữ liệu](evidence/provider-demos/vnpay-sandbox-full.mp4).
+
+### Đối chiếu thư Resend
+
+Hai ảnh từ dashboard Resend do chủ dự án cung cấp hiển thị yêu cầu `POST /emails` và cả hai sự kiện `Sent`, `Delivered`.
+
+| Luồng | Thời điểm hiển thị trên dashboard | Message ID Resend |
+|---|---|---|
+| Đặt lại mật khẩu | Nov 27, 12:53 AM | `01a218fd-a43c-702d-bbf8-f7eb…` |
+| Xác nhận đăng ký bản tin | Nov 27, 12:58 AM | `01a21902-6ac6-7d45-b505-3c77eeff8801` |
+
+Các giờ trên được chép theo dashboard. ID bản tin đầy đủ do chủ dự án sao chép từ dashboard, khớp phần đầu hiển thị trong ảnh. ID thư đặt lại mật khẩu được ghi theo dạng rút gọn của dashboard. Xem [video xác nhận bản tin](evidence/provider-demos/resend-subscribe-full.mp4). Ảnh gốc chứa địa chỉ email và liên kết đặt lại mật khẩu nên chỉ lưu riêng. [Issue #34](https://github.com/DongDao27/Thu-Thanh-bookstore/issues/34)
 
 ## Tái hiện kiểm thử
 
@@ -29,4 +56,4 @@ Kết quả và giới hạn của đợt26/11 được ghi trong [đánh giá s
 
 ## Kết quả CI được lưu
 
-Source7aa6a3b đã đạt Backend/Frontend/E2E/PRpolicy. Backend188tests/2312assertions,statementcoverage91,62%,HTTP22 vàops smoke; frontend15unit/16APIclient,build/check; browser31/31 vàcoverage76,27%lines/73,56%statements trên65file. Xem [snapshot hosted](evidence/grading-feedback/hosted-browser-summary.json) và [liên kết CI](evidence/grading-feedback/verification.json). Supabase Preview skipped; chưa merge/deploy production.
+Source7aa6a3b đã đạt Backend/Frontend/E2E/PRpolicy. Backend188tests/2312assertions,statementcoverage91,62%,HTTP22 vàops smoke; frontend15unit/16APIclient,build/check; browser31/31 vàcoverage76,27%lines/73,56%statements trên65file. Xem [snapshot hosted](evidence/grading-feedback/hosted-browser-summary.json) và [liên kết CI](evidence/grading-feedback/verification.json). Supabase Preview skipped. PR #30 đã merge thành `cda41df`, CI trên main đạt Backend/Frontend/E2E; bản kiểm này ghi nhận kết quả CI.

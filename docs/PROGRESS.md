@@ -101,3 +101,17 @@ Tiêu chí đạt: xem đủ ba screencast, xuất MP4 công khai đã loại d�
 Tiêu chí bổ sung: giữ đủ thời lượng của ba video, che dữ liệu nhập và nội dung riêng tư trước khi xuất bản, kiểm lại các cảnh minh chứng chính và cập nhật PR #30.
 
 Đã xuất ba bản MP4 đủ thời lượng đã che vùng nhạy cảm. Kiểm giải mã và thời lượng với bản gốc, cập nhật liên kết xem nhanh và bản đầy đủ. Giữ tự chấm 9,75/10, ghi phương án bổ sung bằng chứng cho hai tiêu chí Git.
+
+## 29/11/2026 — GRADING-ROUND-TWO bắt đầu
+
+Phiếu chấm lần hai: 9/10 trên `cda41df`. GitHub xác nhận PR #30 đã merge và CI main xanh; PR chưa có review. Tiêu chí đợt này: khôi phục mô tả issue riêng, chuyển header/form/thẻ sản phẩm/quản lý sản phẩm sang Tailwind, kiểm 375/768/1024/1440 và regression, ghép minh chứng provider theo mã có nguồn xác thực, ghi demo tổng và đưa thay đổi qua PR liên kết issue #31/#32. Giữ D119 và yêu cầu ủy quyền riêng cho production.
+
+Đã sửa 22 issue, GitHub main cần một approval và bốn CI checks. PR #33 được gửi Thiện review. UI đã qua build, 15 unit, 16 API client, 32 production Chromium local và hosted; trên hosted 76,69% lines, 73,94% statements. Lần chạy local đầu dùng selector quản trị cũ nên 30/31, đã cập nhật selector theo accessible name và chạy lại. Xem ảnh 375/1440 và artifact bốn kích cỡ.
+
+Khớp mã đơn từ video gốc với biên nhận trong bản backup PostgreSQL cô lập; chỉ xuất mã giao dịch Sandbox, thời điểm và trạng thái. Resend GET emails trả 401 restricted_api_key, chờ dashboard #34. Demo tổng 63 giây đã kiểm giải mã và xem các đoạn đại diện. Chờ review thật/merge.
+
+### Minh chứng Resend từ dashboard
+
+Tiêu chí kiểm: đối chiếu loại thư, sự kiện và thời điểm hiển thị từ hai ảnh chủ dự án cung cấp. Chỉ ghi dữ liệu cần cho rubric vào repo. Hai ảnh xác nhận `Sent` và `Delivered`; ID đều có dấu ba chấm nên issue #34 tiếp tục mở cho ID đầy đủ.
+
+Đã nhận ID đầy đủ của thư bản tin từ chủ dự án, xác nhận định dạng và khớp tiền tố trong ảnh Delivered. Bổ sung vào tài liệu PR #35; issue #34 đóng sau merge.

@@ -1,6 +1,6 @@
 # Bắt đầu làm việc
 
-Đợt mới26/11: GRADING-FEEDBACK theo D123 đang làm trên nhánhfix/grading-feedback-20261126, issue29. Source7aa6a3b đã đạt hosted Backend/Frontend/31E2E/PRpolicy. PR30 chờ owner review/merge; ba clip minh chứng đã được bổ sung ngày 27/11. Đọc HANDOFF; không tự deploy/bật scheduler. Không coi trạng thái đóng bản nộp cũ là hoàn tất yêu cầu mới.
+Đợt 29/11: GRADING-ROUND-TWO dựa trên main `cda41df`. Đọc HANDOFF và bảng đối chiếu. PR #33 có 32 E2E đạt; nhánh tài liệu bổ sung minh chứng VNPAY và demo tổng. PR #35 đã có ID Resend đầy đủ cho thư bản tin và bằng chứng Delivered. Hai PR chờ review thật.
 
 Đọc [README](README.md), [trạng thái](docs/STATUS.json), [bàn giao](docs/HANDOFF.md), tiến độ mới nhất và quyết định trước khi thay đổi. Khi sửa nghiệp vụ, đọc thêm PRD, domain rules, API và database.
 
