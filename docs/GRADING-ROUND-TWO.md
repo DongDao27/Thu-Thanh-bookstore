@@ -16,4 +16,4 @@ Kết quả trên PR #33 tại head `5c35fdc`: 32 E2E đạt, coverage browser 7
 
 Bản sau merge `eb317d0` đã qua 188 backend tests / 2.312 assertions và 32 E2E. Coverage trên main: backend 91,62% statements; frontend 76,51% lines và 73,77% statements. Domain chính hiển thị header Tailwind và qua smoke Chromium trên 375/1440 px. [Backend CI](https://github.com/DongDao27/Thu-Thanh-bookstore/actions/runs/46231591228) · [E2E CI](https://github.com/DongDao27/Thu-Thanh-bookstore/actions/runs/46231591205) · [Thư viện ảnh](SUBMISSION-SCREENSHOTS.md).
 
-Điểm chính thức do giảng viên xác nhận trên `main` tại hạn nộp. Bản vá Symfony đã có trong source. Triển khai VPS và bật scheduler tài chính cần quyết định vận hành riêng theo D119.
+Điểm chính thức do giảng viên xác nhận trên `main` tại hạn nộp. Bản vá Symfony và timer VPS đã được xác minh theo D124; xem [bàn giao](HANDOFF.md).

@@ -2,9 +2,9 @@
 
 ## 29/11/2026 — VPS Symfony và scheduler (#38)
 
-- D124 cho phép triển khai VPS và chạy hai tác vụ theo lịch. Release trước thay đổi `625a042`, Symfony ứng viên 7.4.24. Giữ bản cũ, env, APP_KEY, database, uploads và backup.
-- Timer dùng `www-data`; gọi `orders:expire --skip-provider-query` và `ops:monitor`. Khảo sát production xác nhận collector đã bật, email cảnh báo chưa cấu hình. Chế độ QueryDr theo D119 giữ nguyên.
-- Kiểm PostgreSQL local, Composer audit, stage release vào thư mục riêng, review rồi kích hoạt với sudo của chủ VPS. Sau đó kiểm hai tick systemd và HTTP. Chưa ghi production passed khi chưa thấy log thực tế.
+- D124 đã nghiệm thu trên VPS release `bf9f12e`, đã review trước merge tại PR #39. Symfony http-kernel/mailer/routing 7.4.24, Composer audit không advisory. Nginx, PHP-FPM, worker active. Web, API health và catalog trả 200; guest admin operations trả 401.
+- Timer systemd active/enabled dưới `www-data`, gọi `orders:expire --skip-provider-query` và `ops:monitor`. Hai lượt tự động 15:11 và 15:12 UTC+7 exit 0. Đã nhả giữ chỗ của 8 đơn (11 sản phẩm); 3 đơn pending vẫn giữ chỗ. Hai lượt ghi mẫu CPU, RAM, đĩa và mạng. Email nhận cảnh báo chưa cấu hình.
+- Giữ release `04a9251` để quay lui, giữ shared env/APP_KEY, database, uploads và backups. D119/D124 tiếp tục giới hạn Sandbox và phạm vi đối soát. Xác minh lại bằng `systemctl list-timers thu-thanh-scheduler.timer` và `systemctl show -p Result -p ExecMainStartTimestamp -p ExecMainStatus thu-thanh-scheduler.service`.
 - #37 đã được Thiện duyệt, merge vào `04a9251`; CI ba workflow main đạt và #36 đã đóng. [Thư viện ảnh](SUBMISSION-SCREENSHOTS.md).
 
 ## 29/11/2026 — Bản nộp sau review
