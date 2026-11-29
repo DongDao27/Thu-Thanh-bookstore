@@ -123,3 +123,7 @@ Tiêu chí kiểm: xác nhận phê duyệt và merge của PR #33/#35, CI trên
 Thiện duyệt #33/#35 và GitHub merge thành c6928cd/eb317d0 lúc 12:57/13:00 (UTC+7); #31/#32/#34 đã đóng. Main eb317d0 xanh Backend, Frontend, E2E (188 backend, 32 browser; 76,51% lines/73,77% statements Next). Kiểm GET trang chủ/danh mục/API health 200 và Chromium trên domain chính ở 375/1440, menu mở/đóng, modal login, đúng Tailwind, không tràn ngang.
 
 Giải mã video tổng 63 giây và ba MP4 provider đầy đủ. Thêm thư viện 18 PNG từ E2E 5c35fdc và video đã che dữ liệu, dẫn từ README. Chờ review/merge bộ ảnh theo #36.
+
+## 29/11/2026 — Bản vá Symfony và timer VPS
+
+Tiêu chí nghiệm thu: cài bộ dependency đã qua audit vào release riêng, kiểm schema giống release đang chạy và giữ đường quay lui; xác minh PHP-FPM/worker và HTTP sau khi đổi release. Timer cần chạy hai lượt thành công với hai lệnh được yêu cầu. Test PostgreSQL xác minh chỉ nhả tồn cho đơn hết hạn đã rõ chưa thanh toán và không gọi provider. Preflight VPS ghi nhận 625a042 đang active, timer chưa cài, collector bật, email cảnh báo chưa cấu hình. SSH deploy yêu cầu nhập mật khẩu sudo.

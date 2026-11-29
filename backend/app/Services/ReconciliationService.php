@@ -92,16 +92,16 @@ class ReconciliationService
         }, 3);
     }
 
-    public function close(Order $order, bool $cancel = false, ?int $actorId = null): Order
+    public function close(Order $order, bool $cancel = false, ?int $actorId = null, bool $skipProviderQuery = false): Order
     {
         if (! $cancel && ($order->lifecycle !== 'open' || $order->payment_status === 'paid')) {
             return $order->load('items');
         }
-        if ($order->lifecycle === 'open' && $order->payment_status !== 'paid') {
+        if (! $skipProviderQuery && $order->lifecycle === 'open' && $order->payment_status !== 'paid') {
             $this->refresh($order);
         }
 
-        return DB::transaction(function () use ($order, $cancel, $actorId) {
+        return DB::transaction(function () use ($order, $cancel, $actorId, $skipProviderQuery) {
             // Match checkout's user -> order -> product lock order; provider I/O is above.
             $cart = $cancel ? $this->carts->lockedCart(User::findOrFail($order->user_id)) : null;
             $order = Order::whereKey($order->id)->lockForUpdate()->firstOrFail();
@@ -113,9 +113,11 @@ class ReconciliationService
             if (! $cancel && now()->lt($order->expires_at)) {
                 return $order->load('items');
             }
-            $active = $order->attempts()->whereIn('status', ['created', 'pending', 'unknown', 'succeeded'])->exists();
-            if ($active || $order->payment_status !== 'unpaid' || ReconciliationCase::where('order_id', $order->id)->where('status', 'open')->exists()) {
-                $this->payments->openCase($order, null, 'close_requires_verification');
+            $active = $order->attempts()->whereIn('status', PaymentAttempt::RESERVATION_BLOCKING_STATUSES)->exists();
+            if ($active || $order->payment_status !== 'unpaid' || $order->reconciliationCases()->where('status', 'open')->exists()) {
+                if (! $skipProviderQuery) {
+                    $this->payments->openCase($order, null, 'close_requires_verification');
+                }
 
                 return $order->load('items');
             }

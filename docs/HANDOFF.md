@@ -1,10 +1,17 @@
 # Bàn giao
 
+## 29/11/2026 — VPS Symfony và scheduler (#38)
+
+- D124 cho phép triển khai VPS và chạy hai tác vụ theo lịch. Release trước thay đổi `625a042`, Symfony ứng viên 7.4.24. Giữ bản cũ, env, APP_KEY, database, uploads và backup.
+- Timer dùng `www-data`; gọi `orders:expire --skip-provider-query` và `ops:monitor`. Khảo sát production xác nhận collector đã bật, email cảnh báo chưa cấu hình. Chế độ QueryDr theo D119 giữ nguyên.
+- Kiểm PostgreSQL local, Composer audit, stage release vào thư mục riêng, review rồi kích hoạt với sudo của chủ VPS. Sau đó kiểm hai tick systemd và HTTP. Chưa ghi production passed khi chưa thấy log thực tế.
+- #37 đã được Thiện duyệt, merge vào `04a9251`; CI ba workflow main đạt và #36 đã đóng. [Thư viện ảnh](SUBMISSION-SCREENSHOTS.md).
+
 ## 29/11/2026 — Bản nộp sau review
 
 - PR #33 và #35 đã được Thiện duyệt, merge lên `main` thành `c6928cd` và `eb317d0`. Issues #31/#32/#34 đã đóng. [Đối chiếu rubric](GRADING-ROUND-TWO.md).
 - Backend, Frontend và E2E trên `eb317d0` đạt: 188 backend tests, 32 Chromium E2E và coverage Next 76,51% lines/73,77% statements. Domain chính trả HTTP 200 cho trang chủ/danh mục/API health; Chromium 375/1440 xác nhận header Tailwind, bộ chọn danh mục và form đăng nhập.
-- Video tổng 63 giây và ba video provider đầy đủ đều giải mã thành công. [Thư viện 18 ảnh](SUBMISSION-SCREENSHOTS.md) nằm trên nhánh `docs/final-submission-evidence` theo #36. Chờ phê duyệt trước merge. Kiểm lại bằng `python3 scripts/check-repository.py` và `git diff --check`.
+- Video tổng 63 giây và ba video provider đầy đủ đều giải mã thành công. [Thư viện 18 ảnh](SUBMISSION-SCREENSHOTS.md) đã có trên main theo #36. Kiểm lại bằng `python3 scripts/check-repository.py` và `git diff --check`.
 - Giữ ảnh và video gốc riêng, backup, socket PostgreSQL test, env, APP_KEY, uploads và dữ liệu app. Deploy backend VPS và bật scheduler vẫn cần quyết định vận hành riêng theo D119.
 
 ## Task hiện tại: GRADING-FEEDBACK — 26/11/2026

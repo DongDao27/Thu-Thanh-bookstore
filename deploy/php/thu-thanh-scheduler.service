@@ -1,11 +1,17 @@
 [Unit]
-Description=Thu Thanh Laravel scheduler tick
+Description=Thu Thanh VPS order expiry and host monitoring
 After=network.target postgresql.service
 
 [Service]
 Type=oneshot
-User=deploy
+User=www-data
 Group=www-data
 WorkingDirectory=/srv/thu-thanh/current/backend
-ExecStart=/usr/bin/php8.4 artisan schedule:run --no-interaction
+ExecStart=/bin/bash /srv/thu-thanh/current/deploy/ops/run-vps-scheduler.sh
+TimeoutStartSec=100
 UMask=0007
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/srv/thu-thanh/shared/backend/storage /srv/thu-thanh/current/backend/bootstrap/cache
