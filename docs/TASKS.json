@@ -267,7 +267,7 @@
       "id": "FINAL-SUBMISSION-EVIDENCE",
       "title": "Công bố thư viện ảnh và chốt đối chiếu trên main",
       "phase": "MAINTENANCE",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "GRADING-ROUND-TWO"
       ],
@@ -285,7 +285,34 @@
       ],
       "evidence": [
         "Kiểm giải mã video tổng 63 giây và ba clip provider đầy đủ. Có 12 ảnh UI cho 4 độ rộng và 6 ảnh checkout/provider/giám sát/tối ưu tải.",
-        "Issue #36 theo dõi review và merge bộ ảnh."
+        "Issue #36 theo dõi review và merge bộ ảnh.",
+        "PR #37 approved and merged to main as 04a9251, issue #36 closed. Post-merge Backend, Frontend and E2E all passed."
+      ]
+    },
+    {
+      "id": "VPS-SYMFONY-SCHEDULER",
+      "title": "Kích hoạt bản vá Symfony và timer an toàn trên VPS",
+      "phase": "MAINTENANCE",
+      "status": "in_progress",
+      "depends_on": [
+        "FINAL-SUBMISSION-EVIDENCE"
+      ],
+      "acceptance": [
+        "Cài release đã qua audit, đối chiếu schema, đổi release atomically, có rollback và kiểm HTTP/backend worker.",
+        "Timer chạy orders:expire và ops:monitor mỗi phút, giữ đơn chưa rõ kết quả và không gọi QueryDr.",
+        "Xác minh ít nhất hai tick thật và ghi trạng thái collector/cảnh báo theo bằng chứng VPS."
+      ],
+      "required_checks": [
+        "composer-audit",
+        "postgresql-regression",
+        "systemd-unit-validation",
+        "peer-review",
+        "live-api-smoke",
+        "timer-two-ticks"
+      ],
+      "evidence": [
+        "VPS trước thay đổi active 625a042, timer chưa cài. Collector bật và bảng operational_alerts có sẵn. Email cảnh báo chưa được cấu hình.",
+        "Test local 41/325 cho payment, checkout, observability. Composer audit lockfile không báo advisory. SSH deploy cần operator nhập sudo trên VPS."
       ]
     }
   ]
