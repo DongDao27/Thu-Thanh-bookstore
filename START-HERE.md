@@ -8,7 +8,7 @@ Repo chính: `DongDao27/Thu-Thanh-bookstore`. Website: https://nhasachthuthanh.i
 
 GRADING-FIX đã hoàn tất qua PR #26: clone mới, backend/coverage, frontend/build, hosted browser tests và kiểm live đạt. VPS đã kích hoạt c9bd205; không cần chạy lại activation. Kết quả và giới hạn được ghi trong HANDOFF/SECURITY-PERFORMANCE.
 
-Chủ dự án chấp nhận VNPAY Sandbox và yêu cầu không điều tra QueryDr 99 (D119). Không tự bật scheduler tài chính hoặc thay đổi dữ liệu thật. Theo D120, bản nộp môn web chỉ cần GitHub và domain; Next.js đã được thầy chấp nhận theo xác nhận chủ dự án. Không dùng kết quả kiểm kỹ thuật để cam kết điểm 10 chính thức.
+Chủ dự án chấp nhận VNPAY Sandbox và yêu cầu không điều tra QueryDr 99 (D119). D124 đã kích hoạt timer VPS cho đơn đủ điều kiện hết hạn và giám sát. Các tác vụ đối soát tự động tiếp tục tắt. Theo D120, bản nộp môn web chỉ cần GitHub và domain; Next.js đã được thầy chấp nhận theo xác nhận chủ dự án. Không dùng kết quả kiểm kỹ thuật để cam kết điểm 10 chính thức.
 
 SECURITY-NEWSLETTER đã kích hoạt625a042 và kiểm live (PR #28). Không chạy lại activation. Chủ dự án đã nhận email thử, issue #27/Project đã nghiệm thu; đọc HANDOFF.
 

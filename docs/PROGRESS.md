@@ -127,3 +127,9 @@ Giải mã video tổng 63 giây và ba MP4 provider đầy đủ. Thêm thư vi
 ## 29/11/2026 — Bản vá Symfony và timer VPS
 
 Tiêu chí nghiệm thu: cài bộ dependency đã qua audit vào release riêng, kiểm schema giống release đang chạy và giữ đường quay lui; xác minh PHP-FPM/worker và HTTP sau khi đổi release. Timer cần chạy hai lượt thành công với hai lệnh được yêu cầu. Test PostgreSQL xác minh chỉ nhả tồn cho đơn hết hạn đã rõ chưa thanh toán và không gọi provider. Preflight VPS ghi nhận 625a042 đang active, timer chưa cài, collector bật, email cảnh báo chưa cấu hình. SSH deploy yêu cầu nhập mật khẩu sudo.
+
+VPS nghiệm thu: PR #39 được Thiện duyệt, merge bf9f12e. Operator kích hoạt release bằng sudo; giữ release 04a9251 để rollback. Nginx/PHP-FPM/worker active, Composer audit không advisory. HTTPS web/up/catalog 200, guest admin operations 401. python3-psutil 5.9.8-2build2, timer active/enabled.
+
+Systemd tick 15:11:00→15:11:02 và 15:12:00→15:12:02 (29/11/2026 UTC+7) exit 0, hai mẫu CPU/RAM/disk/network mới, không vượt ngưỡng ở hai mẫu. Read-only DB: 8 đơn expired, 11 sản phẩm nhả giữ chỗ, 3 đơn pending vẫn có giữ chỗ active; số payment attempt có query_requested_at giữ ở 1 giữa baseline và hai tick. Email cảnh báo chưa được cấu hình.
+
+CI sau merge trên bf9f12e: Backend, Frontend và E2E đều success. Kiểm tài liệu 18 tệp, 99 liên kết và git diff --check đạt.

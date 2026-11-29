@@ -3,8 +3,8 @@
   "project": "Thu Thanh Bookstore",
   "phase": "MAINTENANCE",
   "current_task_id": "VPS-SYMFONY-SCHEDULER",
-  "next_task_id": "VPS-SYMFONY-SCHEDULER",
-  "implementation_state": "vps_release_preparation",
+  "next_task_id": null,
+  "implementation_state": "vps_patch_and_scoped_scheduler_verified",
   "backend_gate": "externally_blocked",
   "frontend_gate": "authorized_scoped",
   "frontend_authorization": {
@@ -12,8 +12,8 @@
     "scope": "Verified API and existing frontend"
   },
   "release_gate": "sandbox_deployed",
-  "branch": "fix/vps-symfony-scheduler",
-  "last_verified_commit": "04a9251966f9e73bd7c6bcb040342883168ba168",
+  "branch": "docs/vps-activation-verification",
+  "last_verified_commit": "bf9f12ea855c0df1aeafed6b89be58d6698d678c",
   "git_dirty": false,
   "website": "https://nhasachthuthanh.id.vn",
   "api": "https://api.nhasachthuthanh.id.vn",
@@ -22,20 +22,29 @@
     "environment": "sandbox",
     "accepted_ipn_flow": true,
     "querydr_followup": "deferred_by_owner_D119",
-    "financial_scheduler": "unchanged_disabled"
+    "financial_scheduler": "scoped_order_expiry_without_provider_query_active"
   },
   "operations": {
     "ssh": "key_only_root_disabled_verified",
     "backup_restore": "verified33tables137products14orders221files",
     "offsite": "laptop_user_timer_requires_online_session",
-    "capacity": "light_smoke_only_not_large_load"
+    "capacity": "light_smoke_only_not_large_load",
+    "vps_release": "bf9f12e",
+    "vps_rollback_release": "04a9251",
+    "symfony_version": "7.4.24",
+    "composer_audit_advisories": 0,
+    "scheduler_timer": "active_enabled",
+    "scheduler_verified_tick_times": [
+      "2026-11-29T15:11:00+07:00",
+      "2026-11-29T15:12:00+07:00"
+    ],
+    "monitor_email_alerts_configured": false
   },
   "blockers": [
-    "Representative large-load and continuous24x7 operations are not verified.",
-    "VPS activation requires interactive sudo from the operator."
+    "Representative large-load and continuous24x7 operations are not verified."
   ],
-  "notes": "29/11: PR #37 merged and main CI passed. D124 authorizes the scoped VPS release and timer, tracked in #38.",
-  "last_checkpoint_at": "2026-11-29T14:29:49+07:00",
+  "notes": "29/11: VPS release bf9f12e and two automatic scheduler ticks verified; VNPAY remains Sandbox.",
+  "last_checkpoint_at": "2026-11-29T15:12:46+07:00",
   "last_test_run": {
     "at": "2026-11-26T18:54:47.842343+07:00",
     "source_commit": "7aa6a3bd1727364917196ca8635bfdd3f6766298",

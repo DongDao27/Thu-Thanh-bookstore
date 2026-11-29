@@ -293,7 +293,7 @@
       "id": "VPS-SYMFONY-SCHEDULER",
       "title": "Kích hoạt bản vá Symfony và timer an toàn trên VPS",
       "phase": "MAINTENANCE",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "FINAL-SUBMISSION-EVIDENCE"
       ],
@@ -312,7 +312,9 @@
       ],
       "evidence": [
         "VPS trước thay đổi active 625a042, timer chưa cài. Collector bật và bảng operational_alerts có sẵn. Email cảnh báo chưa được cấu hình.",
-        "Test local 41/325 cho payment, checkout, observability. Composer audit lockfile không báo advisory. SSH deploy cần operator nhập sudo trên VPS."
+        "Test local 41/325 cho payment, checkout, observability. Composer audit lockfile không báo advisory. SSH deploy cần operator nhập sudo trên VPS.",
+        "189 backend tests / 2323 assertions trên PostgreSQL test. PR #39 được Thiện duyệt và merge bf9f12e. VPS kiểm Symfony 7.4.24, Composer audit không có advisory, PHP-FPM/worker/nginx hoạt động; HTTP 200/200/200/401 theo kỳ vọng.",
+        "Hệ thống tự chạy 15:11 và 15:12 (UTC+7), exit 0, hai mẫu giám sát mới. 8 đơn hết hạn nhả 11 sản phẩm; 3 đơn pending giữ tồn, số payment attempt có QueryDr đã yêu cầu không tăng. Email cảnh báo chưa cấu hình."
       ]
     }
   ]

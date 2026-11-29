@@ -6,7 +6,7 @@ Web: https://nhasachthuthanh.id.vn . API: https://api.nhasachthuthanh.id.vn . Fr
 
 API kiểm quyền/ownership, CSRF, validation và idempotency. Session cookie host-only, Secure, HttpOnly, SameSite=Lax. Không đặt provider secret trong biến NEXT_PUBLIC hoặc Git. Backend kiểm chữ ký, mã giao dịch và số tiền trước khi xác nhận paid. Không thực thi PHP từ uploads.
 
-SSH root, password và keyboard-interactive đã tắt; deploy dùng key. Thử phiên key thứ hai thành công trước khi hủy timer rollback. PostgreSQL chỉ lắng nghe loopback. Worker database hoạt động; scheduler tài chính chưa bật. VNPAY vẫn Sandbox, QueryDr giữ nguyên theo D119.
+SSH root, password và keyboard-interactive đã tắt; deploy dùng key. Thử phiên key thứ hai thành công trước khi hủy timer rollback. PostgreSQL chỉ lắng nghe loopback. Worker database hoạt động; timer VPS chạy hết hạn đơn theo phạm vi D124 và giám sát tài nguyên. VNPAY vẫn Sandbox, QueryDr giữ nguyên theo D119.
 
 ## Backup
 
@@ -68,4 +68,4 @@ Các góp ý không tính điểm còn cần nghiệm thu riêng:
 - **Cache/scale:** lock snapshot hết thời gian vẫn có thể503; chưa dùng stale price/stock làm fallback. Aggregate bestseller và scan thương hiệu vẫn chạy khi cache miss. ILIKE mô tả/POSITION tìm đơn chưa được tối ưu cho dữ liệu lớn. Cần EXPLAIN ANALYZE/tải đại diện trước khi thay schema/index; chưa tuyên bố đã giải quyết.
 - **Nhiều máy:** disk ảnh local và database session/cache/queue vẫn là cấu hình một máy. Chưa xác minh Redis/shared storage/onOneServer; cần kế hoạch riêng khi scale ngang. Không đưa migration/hạ tầng mới vào bản sửa điểm này.
 
-CI ngày26/11 phát hiện5 advisory mới ngày25/11 choSymfony http-kernel/mailer/routing. Đã cập nhật nhómSymfony7.4.22–23→7.4.24 vàegulias/email-validator4.0.4→4.0.5, giữLaravel12.73.0/PHP8.4. Commit7aa6a3b: Composer validate/platform/audit0advisory, backend188/2312 vàHTTP22/ops smoke trênhostedCI đạt; không dùng allowlist để bỏ qua audit. Chưa kích hoạt lockfile mới trênproduction.
+CI ngày26/11 phát hiện5 advisory mới ngày25/11 choSymfony http-kernel/mailer/routing. Đã cập nhật nhómSymfony7.4.22–23→7.4.24 vàegulias/email-validator4.0.4→4.0.5, giữLaravel12.73.0/PHP8.4. Commit7aa6a3b: Composer validate/platform/audit0advisory, backend188/2312 vàHTTP22/ops smoke trênhostedCI đạt; không dùng allowlist để bỏ qua audit. Lockfile đã kích hoạt trên VPS release `bf9f12e` và audit không báo advisory. Timer đã có hai lượt xác minh thành công; địa chỉ nhận email cảnh báo chưa cấu hình. [Nghiệm thu VPS](https://github.com/DongDao27/Thu-Thanh-bookstore/issues/38)
